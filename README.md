@@ -1,9 +1,6 @@
 # Bayesian variable selection via collapsed importance-weighted variational inference over discrete model spaces
 
-Code for the paper by Mai Mai, Minh-Ngoc Tran and Matias Quiroz.
-
-Five self-contained folders, one per setting. Every notebook is run from its own folder
-(Jupyter "Run All"); paths are relative to that folder.
+Five self-contained folders, one per setting. Every notebook is run from its own folder; paths are relative to that folder.
 
 | Folder | Paper section |
 |---|---|
