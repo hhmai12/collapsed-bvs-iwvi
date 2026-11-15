@@ -14,3 +14,14 @@ fixed at the varbvs values; 4 chains per setting, 2,000 burn-in and 20,000 retai
 varbvs weights. Run it with `Rscript p30/varbvs/run_varbvs_mcmc_benchmark_p30.R`; it writes
 `varbvs/varbvs_vs_gibbs_pips_by_variable.csv`, from which the post-processing notebook computes the varbvs PIP
 RMSE and excess marginal FKL. Intermediate fits and diagnostics go to `varbvs/output_p30/`.
+
+## ACVB comparison
+
+The `acvb/` folder contains an independent Python implementation
+of the approximated collapsed variational Bayes (ACVB) method of
+You et al. (2023), together with comparison scripts and
+implementation tests. The comparison is run separately from the
+main p = 30 post-processing notebook.
+
+See [`acvb/README.md`](acvb/README.md) for implementation details
+and instructions.

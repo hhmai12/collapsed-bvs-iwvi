@@ -4,7 +4,7 @@ Five self-contained folders, one per setting. Every notebook is run from its own
 
 | Folder | Paper section |
 |---|---|
-| `p30/` | Experiment 1 (p = 30) and Experiment 3 (comparison with `varbvs`) |
+| `p30/` | Experiment 1 (p = 30) and Experiment 3 (comparisons with `varbvs` and ACVB) |
 | `p1000/` | Experiment 1 (p = 1000) |
 | `p5000/` | Experiment 2 (p = 5000) |
 | `bodyfat/` | Application: body fat data |
@@ -31,8 +31,8 @@ builds the tables (`.csv` and `.tex`) and figures in
 Python 3.13 with torch 2.9.1, numpy 2.4, pandas 2.2, scipy 1.17, matplotlib, Cython, Jupyter and
 **ArviZ 1.3.0** (PSIS and the Pareto k-hat; ArviZ 1.x returns an undefined k-hat when the largest
 importance weights come from repeated models).
-The varbvs comparison at p = 30 uses R with varbvs 2.6.10 (`p30/varbvs/`).
-All computations are single-process. Reported variational runtimes are for the selected fit only, and the Gibbs
+The p = 30 comparisons include `varbvs` (R package version 2.6.10; `p30/varbvs/`) and an independent Python implementation of the approximated collapsed variational Bayes (ACVB) method of You et al. (2023) (`p30/acvb/`). The latter includes a matched Gibbs reference and implementation tests. See [`p30/acvb/README.md`](p30/acvb/README.md) for details.
+The ACVB comparison optionally runs replicates in parallel; all other computations are single-process. Reported variational runtimes are for the selected fit only, and the Gibbs
 runtimes are those of the reference runs (`p30_Gibbs_reference`, `p1000_Gibbs_reference`).
 The p = 1000 two-chain diagnostics (`p1000/gibbs_chain2/`) use ArviZ 0.22 if installed, otherwise an
 equivalent NumPy port.
@@ -45,3 +45,10 @@ The simulated datasets for p = 5000 (`p5000/data_5000/`, 2.4 GB) are too large f
 in the last floating-point digit. Each simulated dataset is a CSV with an `Intercept`
 column, predictors `X1..Xp`, response `y` and the simulated noise; `fixed_beta_and_active_set.csv` holds the
 generating coefficients (AR(1) design with correlation 0.8, noise variance 9, intercept 3).
+
+## References
+
+Chong You, John T. Ormerod, Xiangyang Li, Cheng Heng Pang, and
+Xiao-Hua Zhou (2023).
+[An Approximated Collapsed Variational Bayes Approach to Variable Selection in Linear Regression](https://doi.org/10.1080/10618600.2022.2149539).
+*Journal of Computational and Graphical Statistics*, 32(3), 782–792.
