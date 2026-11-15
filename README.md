@@ -48,6 +48,10 @@ generating coefficients (AR(1) design with correlation 0.8, noise variance 9, in
 
 ## References
 
+Peter Carbonetto and Matthew Stephens (2012).
+[Scalable Variational Inference for Bayesian Variable Selection in Regression, and Its Accuracy in Genetic Association Studies](https://doi.org/10.1214/12-BA703).
+*Bayesian Analysis*, 7(1), 73–108.
+
 Chong You, John T. Ormerod, Xiangyang Li, Cheng Heng Pang, and
 Xiao-Hua Zhou (2023).
 [An Approximated Collapsed Variational Bayes Approach to Variable Selection in Linear Regression](https://doi.org/10.1080/10618600.2022.2149539).
